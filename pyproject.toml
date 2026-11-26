@@ -1,0 +1,19 @@
+[project]
+name = "graphwright"
+version = "0.1.0"
+description = "Standalone MCP server that builds and queries graphify knowledge graphs (no skill required)"
+requires-python = ">=3.11.5,<3.15"
+dependencies = [
+    "graphifyy==0.9.120",  # pinned: server reuses graphify.serve internals (_build_server, _default_graph_json)
+    "mcp>=2.0,<3",
+]
+
+[project.scripts]
+graphwright = "graphwright:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["graphwright.py"]
