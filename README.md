@@ -36,6 +36,26 @@ claude mcp add graphwright -- /ABS/PATH/graphwright/.venv/bin/graphwright
 You can pass an optional argument: a default `graph.json` path. Without it, the default is
 `./graphify-out/graph.json`.
 
+## Skill (auto-trigger)
+
+[`skills/graphwright/SKILL.md`](skills/graphwright/SKILL.md) tells the agent to use the graph first for any
+codebase question. It works in Claude Code and Kiro. Install it after registering the server:
+
+```bash
+cp -R skills/graphwright ~/.claude/skills/
+```
+
+```bash
+cp -R skills/graphwright ~/.kiro/skills/
+```
+
+A skill is used only when a question matches its description. To make sure it's used from the first question,
+add an always-loaded rule. In Claude Code, put this line in `~/.claude/CLAUDE.md`. In Kiro, put it in
+`~/.kiro/steering/graphwright.md` with `inclusion: always` front matter:
+
+> For any question about a codebase (architecture, how something works, call paths, data flow, file
+> relationships, change impact), invoke the `graphwright` skill first, before grepping or reading files.
+
 ## Test
 
 ```bash
